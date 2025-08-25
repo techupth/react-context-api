@@ -3,7 +3,8 @@ import "./App.css";
 
 import HomePage from "./pages/HomePage.jsx";
 import ViewProductPage from "./pages/ViewProductPage.jsx";
-
+import { createContext } from "react";
+export const userContext = createContext({});
 function App() {
   const userData = {
     username: "John",
@@ -14,10 +15,12 @@ function App() {
   return (
     <div className="App">
       <Router>
-        <Routes>
+          <userContext.Provider value={userData}>
+          <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/product/view/:id" element={<ViewProductPage />} />
-        </Routes>
+          </Routes>
+          </userContext.Provider>
       </Router>
     </div>
   );
